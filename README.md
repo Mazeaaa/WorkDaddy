@@ -1,430 +1,233 @@
-<h1><img src="docs/images/workdaddy-app-icon-rounded.svg" alt="" width="40" height="40" align="absmiddle">  WorkDaddy</h1>
+# WorkDaddy
 
-**语言：** [简体中文](README.md) · [English](README_en.md) · [日本語](README_ja.md)
+WorkDaddy 是 WorkBuddy / CodeBuddy 桌面端的本地增强层：通过 Chrome DevTools Protocol 连接正在运行的 Electron 客户端，注入一个悬浮面板，并提供本机 HTTP 守护进程，用于账号备份与切换、主题、会话、模型、自动化、成长计划等日常操作。
 
-> **WorkDaddy 是 WorkBuddy 和 CodeBuddy 桌面端增强助手：多账号独立备份、点切即用，跨账号会话迁移、模型管理与自动化任务。WorkBuddy 还支持免打扰、异常中断自动续接、暂存/快捷提示词和五种主题。账号与配置全部留在本机。**
-> 本机回环 CDP 注入 · 不改官方安装包。
-
-一个基于 **Chrome DevTools Protocol (CDP)** 的 [WorkBuddy](https://www.workbuddy.cn/)、[WorkBuddy AI](https://www.workbuddy.ai/)、[CodeBuddy CN](https://www.codebuddy.cn/) 和 [CodeBuddy](https://www.codebuddy.ai/) 桌面端增强工具。
-CodeBuddy 支持范围为 **Electron 智能体窗口**，不包含 VS Code 编辑器模式的增强面板。通过本机调试接口连接运行中的客户端，不修改官方安装包或签名。
-
-![License](https://img.shields.io/badge/license-AGPL--3.0-blueviolet)
-![Platform](https://img.shields.io/badge/platform-macOS%2011%2B%20%7C%20Windows%2010%2F11%20%7C%20Linux-lightgrey)
-![Node](https://img.shields.io/badge/node-%E2%89%A522.13-green)
+**不改官方安装包，不修改 `app.asar`，不替换客户端签名。**
 
 ---
 
-## 💖 赞助商
+## 仓库状态
 
-> 想在这里展示你的品牌？[查看赞助与合作方式](https://workdaddy.dev/sponsor/)，或发邮件至 [contact@workdaddy.dev](mailto:contact@workdaddy.dev)。
-
-<table align="center" width="100%">
-<tr>
-  <td width="100%">
-    <div><a href="https://runapi.host/register?aff=FawE"><img src="docs/images/runapi-banner.jpg" alt="RunAPI 赞助横幅" width="100%"></a></div>
-    RunAPI 是高效稳定的 API OpenRouter 平替平台，一个 API Key 即可访问 OpenAI、Claude、Gemini、DeepSeek、Grok 等 150+ 主流模型，低至 1 折，极其稳定，可以无缝兼容 Claude Code、OpenClaw 等工具。
-    <br>
-    <strong><a href="https://runapi.host/register?aff=FawE">RunAPI</a> 为 WorkDaddy 用户提供专属福利：首次充值享受 9 折优惠</strong>
-  </td>
-</tr>
-</table>
-
-<table align="center" width="100%">
-<tr>
-  <td width="100%">
-    <div><a href="https://pateway.ai/?ch=v0m00o"><img src="docs/images/patewayai-banner-cn-4k.png" alt="PatewayAI 赞助横幅" width="100%"></a></div>
-    <a href="https://pateway.ai/?ch=v0m00o">PatewayAI</a> 是一家面向资深 AI 开发者的 API 中继服务商，完整支持 Claude 与 GPT 系列以及国内主流模型。所有模型均来自官方高质量渠道，绝无稀释、绝无伪造，计费明细透明可查。经济模式低至 0.5 折，通过此链接注册即可获得试用额度，还可参与不定时营销活动领取免费额度。平台同时支持企业级并发、专属管理后台、正式合同与发票，并提供最高 150 美元的双向推荐奖励。
-  </td>
-</tr>
-</table>
-
-<table align="center" width="100%">
-<tr>
-  <td width="100%">
-    <div><a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart 赞助横幅" width="100%"></a></div>
-    感谢 APIMart 赞助了本项目！APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.0085/张，1 美元可出图 115+ 张。Nano Banana 2 低至 $0.012/张，1 美元可出图 80+ 张，出图快且长期稳定。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费，通过 <a href="https://gola.apimart.ai/k-FyFQn7">此注册链接</a> 注册即可开用。
-  </td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="180" align="center" valign="middle">
-  <a href="https://gola.apimart.ai/k-FyFQn7"><img src="docs/images/apimart.png" alt="APIMart" width="150"></a>
-</td>
-<td valign="top">
-  感谢 APIMart 赞助了本项目！APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.0085/张，1 美元可出图 115+ 张。Nano Banana 2 低至 $0.012/张，1 美元可出图 80+ 张，出图快且长期稳定。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费，通过 <a href="https://gola.apimart.ai/k-FyFQn7">此注册链接</a> 注册即可开用。
-</td>
-</tr>
-<tr>
-  <td width="180" align="center" valign="middle">
-    <a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=logo"><img src="docs/images/apixo-workdaddy-zh.png" alt="APIXO AI · 在 WorkBuddy 中生成图片与视频" width="150"></a>
-  </td>
-  <td valign="top">
-    <strong><a href="https://apixo.ai/zh?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=brand_mention">APIXO AI</a>：一站式 AI 视频制作与多模态创作平台</strong>
-    <br>
-    准备发布新功能时，可以把原本用来写更新说明的 WorkBuddy 对话接着用来做配图。通过 MCP 接入 APIXO AI，描述你想要的画面，就能为 README 生成封面；也可以选一张已有的图，让画面动起来，做成发布帖里的短片。
-    <br>
-    比如要演示深色主题，可以先问：“我想做一段桌面场景短片，镜头慢慢推向桌上的显示器。适合用哪个模型，预计要花多少钱？”确定画面和预算后，再让 WorkBuddy 开始生成。
-    <br>
-    <a href="https://apixo.ai/zh/mcp?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=workdaddy&amp;utm_content=mcp_page">查看 WorkBuddy 的 MCP 配置步骤 →</a>
-  </td>
-</tr>
-<tr>
-<td width="180" align="center" valign="middle">
-  <a href="https://dzhsmartai.com/register?promo=WORKDADDY"><img src="docs/images/ccccccapi.png" alt="ccccccAPI 赞助图" width="150"></a>
-</td>
-<td valign="top">
-  <strong>ccccccAPI 量贩式中转站 —— 实惠 Token，一站式接入</strong>
-  <br>
-  ccccccAPI 是一家专注服务开发者与企业的 AI API 中转站，主打「量贩式」定价：DeepSeek、智谱、ChatGPT、Claude、Kimi、Grok、Gemini 等主流模型基本全覆盖，一个 API Key、一套兼容 OpenAI 的接口，改一行 <code>base_url</code> 就能自由切换，不用再分别注册、分别充值。
-  <br>
-  我们的目标很朴素：让更多人用上实惠的 Token。用 ccccccAPI，不烧钱、不烧心。
-  <br>
-  🎁 <a href="https://dzhsmartai.com/register?promo=WORKDADDY">通过此链接注册，即得 1 美元使用额度</a>
-</td>
-</tr>
-<tr>
-<td width="180" align="center" valign="middle">
-  <a href="https://nagora.ai/"><img src="docs/images/nagora.png" alt="Nagora" width="150"></a>
-</td>
-<td valign="top">
-  <a href="https://nagora.ai/">Nagora</a> 是专为开发者和团队打造的多模型 AI API 网关。通过一个账户和一枚 API Key，即可统一调用 26+ 款主流文本与图像模型，兼容 OpenAI、Anthropic 与 Gemini 协议，并可无缝接入 Claude Code、Codex、Gemini CLI 等开发工具。平台提供智能路由、自动故障转移、透明计费与统一账单，同时支持预算、限速、并发控制，让个人开发、团队协作和生产环境中的 AI 调用更稳定、更可控。无需改造现有应用，只需替换 Base URL 与 API Key，最快 1 分钟即可完成接入。
-</td>
-</tr>
-</table>
+> **原仓库已删库。**
+>
+> 上游仓库 `https://github.com/babygoton/WorkDaddy` 已删除，访问返回 `404`，其 Releases、Issue、Wiki 一并不可用。
+>
+> 本仓库 `https://github.com/Mazeaaa/WorkDaddy` 是当前**唯一可访问的副本**，保留了删除前的提交历史，后续修复与发布均以本仓库为准。请勿再引用原仓库的链接、下载地址或贡献者图表。
 
 ---
 
-#### 它能做什么
+## 适配的 WorkBuddy 版本
 
-- **方便切换账号**：每个客户端的账号独立备份，点一下就切，再也不用每次扫码。
-- **无感登录新账号**：「登录新账号」支持免退出 OAuth 授权——不退出 WorkBuddy，在浏览器完成扫码后新账号自动加入列表；也可选传统的「假退出」方式回登录页扫码。
-- **账号导入导出**：把全部账号备份加密导出，在另一台电脑安装 WorkDaddy 后一键导入，方便电脑之间迁移账号。
-- **成长计划与活跃状态**：国内版账号页查询成长任务进度、当日签到和活跃状态、连续活跃天数，以及 Buddy 解锁和旅行状态。
-- **Token 和积分用量统计页面**：按天查看 Token 与积分消耗，支持按账号筛选，并显示模型和账号用量排行。
-- **积分不足时的账号切换建议**：当前账号积分不足时提示可用账号，方便继续工作。
-- **模型频率限制与预计解封时间**：检测到模型限流后，在账号页展示受限模型及预计解封时间。
-- **自动化任务**：从 GitHub / Gitee 公开仓库发现并导入任务，或用自然语言让 WorkBuddy 创建任务；支持编辑、手动、事件和定时触发，以及运行日志、停止任务和 JSON / ZIP 导出。
-- **权限弹窗免打扰**：真正的零决策弹窗弹出，可以放心开启任务后睡觉。
-- **暂存提示词**：输入框边上一键把草稿「暂存」到待发送队列——图片 / 文件 / 引用原样保留，择机发送。
-- **切换精美主题**：WorkBuddy 的「接管主题」提供跟随系统、浅色、深色、护眼绿、赛博紫、毛玻璃六种外观；「跟随系统」监听操作系统的深浅色模式变化自动切换，毛玻璃支持预设壁纸、自定义图片壁纸和视频壁纸（MP4 / WebM，静音循环、窗口切后台自动暂停），关闭接管后恢复客户端原生主题。
-- **账号间会话迁移**：自动或手动跨账号复制会话，跨账号继续接龙。
-- **会话分支**：在「增强」页开启后，任意一条回复都能从此处开始新会话——复制到该条回复为止的聊天内容，原会话保持不变，可在当前工作区继续聊。
-- **模型切换更便捷**：解决 WorkBuddy 不支持添加多个同名模型的问题。
-- **防止电脑休眠**：睡前任务未完成，开启休眠模式，任务结束后自动切换成允许休眠。
-- **异常中断会话自动继续**：AI 回复因网络波动、超时等原因中断时，自动让异常中断任务继续执行。
-- **快捷短语**：常用语存进面板，输入框操作栏一键点发；
+| 项目 | 版本 |
+| --- | --- |
+| WorkBuddy 客户端 | **5.12.3**（Windows 国内版，版本化安装布局） |
+| WorkDaddy daemon | **1.3.15**（buildId `release-1.3.15-versioned-app-key`） |
+| 实测环境 | Windows，安装目录 `D:\Program Files\WorkBuddy`，用户数据 `%APPDATA%\WorkDaddy` |
 
----
+本仓库与上游的不同之处，就是针对 WorkBuddy 5.12.3 做了一次修复（见下节）。除该修复外，其余代码与上游删除前的状态一致。
 
-## 客户端与功能范围
+### 本仓库包含的修复：5.12 版本化布局导致的取钥失败
 
-| 官方客户端                      | 对应安装包品牌      | profile          |
-| -------------------------- | ------------ | ---------------- |
-| WorkBuddy 国内版              | WorkDaddy    | workbuddy-cn     |
-| WorkBuddy AI 国际版           | WorkDaddy AI | `workbuddy-ai`   |
-| CodeBuddy CN 国内版（Electron） | CodeDaddy CN | `codebuddy-cn`   |
-| CodeBuddy 国际版（Electron）    | CodeDaddy    | `codebuddy-intl` |
+**现象**
 
-- 请注意：CodeBuddy 不展示「增强」页；「主题」页仅提供悬浮机器人设置。
+账号列表里昵称、手机号显示 `(已加密)`，成长计划中「连续登录」长期停留在“连续登录读取失败”，账号积分仍能显示（读的是本地缓存）。daemon 日志报：
 
-## 演示
-
-<img src="docs/images/accounts-light.jpg" width="600">
-<img src="docs/images/accounts-dark.jpg" width="600">
-
-<img src="docs/images/grow-plan.png" width="700">
-
-![用量统计图](docs/images/usage.png)
-
-![界面预览图](docs/images/pannel-enhance.png)
-![界面预览图](docs/images/pannel-robot.png)
-![界面预览图](docs/images/pannel-theme.png)
-
----
-
-## 安装
-
-先安装并登录上表对应的官方客户端，再下载匹配的增强工具。四款包独立安装、使用各自的账号备份目录；安装包名称中的空格使用连字符。
-
-### macOS
-
-1. 在 [Releases](../../releases) 下载对应的 `WorkDaddy-x.y.z.dmg`、`WorkDaddy-AI-x.y.z.dmg`、`CodeDaddy-CN-x.y.z.dmg` 或 `CodeDaddy-x.y.z.dmg`
-
-2. 打开 DMG，把里面对应的 `.app` 拖进 **应用程序** 文件夹
-
-3. 第一次打开如果遇到「无法打开，因为 Apple 无法检查恶意软件」：
-
-   1. 打开「系统设置 → 隐私与安全性」
-   2. 在「WorkDaddy 已被阻止」处点 **仍要打开**
-   3. 输入开机密码确认
-      ![安装引导](docs/images/install-guide.png)
-
-4. 双击对应的 WorkDaddy / CodeDaddy 应用：它会启动本地守护进程，并把面板注入匹配的客户端。macOS 启动器使用本机 Node.js，建议安装 Node.js 22.13 或更新版本。
-
-5. 看到机器人按钮？**搞定**。
-
-#### 企业专享版 / VPC 客户端
-
-macOS 会自动扫描带 `WorkBuddy` 前缀且包含 `Contents/MacOS/Electron` 的客户端（例如 `WorkBuddy企业定制版.app`），并按 WorkDaddy/WorkDaddy AI profile 排除另一端。发现多个候选时会弹出系统选择窗口，选中后自动记住，不需要手动寻找配置文件。完全自定义名称也可以在源码目录执行下面的高级配置命令：
-
-```bash
-node scripts/workbuddy-target.js --configure --platform darwin \
-  --profile workbuddy-cn \
-  --binary "/Applications/企业客户端.app/Contents/MacOS/Electron" \
-  --data-dir "$HOME/Library/Application Support/WorkDaddy"
+```
+[growth-daily] 查询 <uid> 失败: 备份中无 accessToken
+[wd-compat] 解密失败 accessToken: exit=0
 ```
 
-### 会话工作目录恢复
+**原因**
 
-默认不会自动重建已删除的会话工作目录。旧会话需要原目录时，请手动恢复目录；如需启用 Windows 上的自动恢复，可在启动 WorkDaddy 前设置环境变量 `WORKDADDY_REPAIR_MISSING_SESSION_WORKSPACES=1`。启用后，缺失目录会被定期重建。
+- WorkBuddy 5.12 起改用版本化布局：顶层 `WorkBuddy.exe` 变成一个约 544 KB 的 .NET 启动器（stub），真正的 Electron 主程序位于 `versions\<版本>\WorkBuddy-app.exe`（约 200 MB）。
+- WorkDaddy 用 `ELECTRON_RUN_AS_NODE=1` 复用该二进制以取得 at-rest 加密密钥。启动器只会打印 `activation-log launch version=5.12.3` 并以 code 0 退出，不执行 Node 脚本，取钥必然失败。
+- 取不到密钥，`accessToken`/`nickname`/`phoneNumber` 就停留在 `$wbEncrypted` 信封里，`accessToken` 被解析为空串，所有依赖账号 token 的功能（连续登录、领取奖励、积分刷新）连带失效。
+- 另外原实现只扫描 `%ProgramFiles%\WorkBuddy\versions`，而实际安装目录可能在 `D:\Program Files\WorkBuddy`，版本化目录根本没被扫到。
 
-### Windows
+**修复**（`scripts/lib.js` → `wdCompatWindowsExeCandidates`）
 
-1. 在 [Releases](../../releases) 下载对应客户端的 `WorkDaddy-Setup-x.y.z.exe`、`WorkDaddy-AI-Setup-x.y.z.exe`、`CodeDaddy-CN-Setup-x.y.z.exe` 或 `CodeDaddy-Setup-x.y.z.exe`
-2. 双击安装器完成安装
-3. 双击打开对应品牌的桌面快捷方式
+1. 安装根改为以已配置主程序的父目录为主（支持 `D:\Program Files\WorkBuddy` 等自选路径），Program Files / `%LOCALAPPDATA%` 仅作兜底探测。
+2. 扫描各安装根下 `versions\<ver>\*-app.exe`，版本号降序优先，直接从真正的 Electron 主程序取钥。
+3. 增加 ≥20 MB 体积过滤，排除 stub 启动器，避免取钥时误拉起一个客户端实例。
+4. `DAEMON_VERSION` 1.3.14 → 1.3.15，让启动器替换内存中仍是旧代码的 daemon。
 
-#### Windows 便携版 ZIP
+**验证**
 
-不想安装时，可以使用对应的 `<品牌>-Portable-x.y.z.zip`：品牌为 `WorkDaddy`、`WorkDaddy-AI`、`CodeDaddy-CN` 或 `CodeDaddy`。
+| 账号 | 连续登录 | 昵称 / 手机号 |
+| --- | --- | --- |
+| `f587b4b8…` | 7 天（7d 档可领取） | 正常显示 / 正常显示 |
+| `eee4a936…` | 2 天 | 正常显示 / 正常显示 |
 
-1. 先安装并登录对应的 WorkBuddy / CodeBuddy 客户端。
-2. 将 ZIP 解压到一个有写入权限的目录，不要直接在压缩包内运行。
-3. 双击解压目录顶层的 `Start-WorkDaddy.cmd`；也可以直接运行 `WorkDaddyLauncher.exe`。
-4. 需要停止后台服务时，运行同目录的 `Stop-WorkDaddy.cmd`。
+`/api/accounts`、`/api/growth/streak` 均返回明文；重启后 `解密失败` 计数为 0。
 
-便携包不会创建桌面快捷方式或卸载项；账号备份和运行数据仍保存在当前用户的 `%APPDATA%\WorkDaddy`，不会随 ZIP 搬走。同一客户端 profile 不能同时运行安装版与便携版，也不能同时运行两份便携版。便携版不使用面板中的自动更新，升级时先运行 `Stop-WorkDaddy.cmd`，确认旧进程停止后再解压新版 ZIP。需要常驻安装和桌面快捷方式时，请下载对应的 Setup.exe。
+对应提交：`f63afc9` — `fix: obtain wd-compat key from versioned WorkBuddy app binary`。
 
-#### 企业专享版 / VPC 客户端
+---
 
-企业专享版用户仍安装与界面最接近的 `WorkDaddy` 或 `WorkDaddy AI`。安装程序会先自动识别对应的官方客户端，并在安装向导中显示路径和版本；企业版用户点击「浏览」改选自己的 `.exe` 主程序即可，不需要修改配置文件或设置系统环境变量。
+## 功能
 
-选择结果保存在 WorkDaddy 的个人数据目录中。更新安装默认保留上次选择，也可以在安装向导中修改；需要改回官方客户端时，重新运行安装程序并选择自动识别出的官方 `.exe`。WorkDaddy 会锁定所选客户端版本，客户端升级或移动后同样通过安装程序重新确认。
+| Tab | 能力 |
+| --- | --- |
+| **账号** | 账号数、积分、模型频率限制与解封时间、签到状态、连续活跃天数、成长任务与 Buddy 旅行状态；切换 / 删除 / 登录新账号；加密导入导出账号备份 |
+| **主题** | WorkBuddy：接管主题与六种外观（含跟随系统）、壁纸、头像、背景；CodeBuddy：仅黑白悬浮机器人设置 |
+| **会话** | 按账号与时间筛选、批量复制 / 删除、切换账号时自动复制会话与工作空间 |
+| **模型** | 当前模型与备选模型管理，支持备份、复制、编辑、启用、连通测试与批量删除 |
+| **增强** | 权限免打扰、异常中断自动续接、会话分支、暂存提示词、快捷短语（输入框插件仅 WorkBuddy 系客户端） |
+| **自动化** | 从 GitHub / Gitee 发现并导入任务、让 WorkBuddy 生成任务、配置触发方式、查看运行日志、JSON / ZIP 导出 |
+| **电脑** | 允许 / 持续禁止休眠，或在所有 AI 任务结束后自动恢复休眠 |
+| **关于** | 版本信息、检查并安装更新、脱敏错误诊断开关 |
+| **设置** | 中文 / 英语切换，首次打开按系统语言匹配 |
 
-### Linux
+支持的客户端与 profile：
 
-Linux 发布包面向 Ubuntu / Debian `amd64` 和 `arm64`，内置对应架构的 Node.js。请先安装并登录同架构的官方客户端；增强工具通过本机调试接口连接，不修改客户端本体。
+| 客户端 | 安装包品牌 | profile | 本地 API 端口 | CDP 端口 |
+| --- | --- | --- | --- | --- |
+| WorkBuddy 国内版 | WorkDaddy | `workbuddy-cn` | 47832 | 9222 |
+| WorkBuddy AI 国际版 | WorkDaddy AI | `workbuddy-ai` | 47833 | 9223 |
+| CodeBuddy CN | CodeDaddy CN | `codebuddy-cn` | 47834 | 9224 |
+| CodeBuddy 国际版 | CodeDaddy | `codebuddy-intl` | 47835 | 9225 |
 
-| 品牌           | DEB 文件                          | 安装目录 / Debian 包名                     |
-| ------------ | ------------------------------- | ------------------------------------ |
-| WorkDaddy    | `WorkDaddy_x.y.z_<arch>.deb`    | `/opt/workdaddy` / `workdaddy`       |
-| WorkDaddy AI | `WorkDaddy-AI_x.y.z_<arch>.deb` | `/opt/workdaddy-ai` / `workdaddy-ai` |
-| CodeDaddy CN | `CodeDaddy-CN_x.y.z_<arch>.deb` | `/opt/codedaddy-cn` / `codedaddy-cn` |
-| CodeDaddy    | `CodeDaddy_x.y.z_<arch>.deb`    | `/opt/codedaddy` / `codedaddy`       |
+CodeBuddy 额外使用本机主进程调试端口 `9244` / `9245` 访问原生登录态与会话存储，且不展示「增强」页。
 
-1. 从 [Releases](../../releases) 下载对应文件，`<arch>` 为 `amd64` 或 `arm64`。
+---
 
-2. 在下载目录安装选中的包，例如：
+## 仓库结构
 
-   ```bash
-   sudo apt install ./CodeDaddy-CN_1.2.9_amd64.deb
-   ```
-
-3. 从应用菜单启动对应品牌的应用。首次启动会准备数据目录并启动后台服务；随后按提示开启客户端 CDP。CodeBuddy 请进入 Electron 智能体窗口。
-
-四款包可以同时安装，互不覆盖，默认不设置开机自启。没有应用菜单时，可运行对应入口：
-
-```bash
-bash /opt/workdaddy/scripts/launch-gui-linux.sh cn
-bash /opt/workdaddy-ai/scripts/launch-gui-linux.sh ai
-bash /opt/codedaddy-cn/scripts/launch-gui-linux.sh codebuddy-cn
-bash /opt/codedaddy/scripts/launch-gui-linux.sh codebuddy-intl
+```
+scripts/
+  daemon.js            本地服务 + CDP 协调器（含账号、积分、成长、自动化等 API）
+  inject.js            注入到渲染进程的面板 UI 与内联样式
+  lib.js               账号文件解析、备份、切换、数据目录兼容、at-rest 解密
+  theme-patches.js     WorkBuddy 自身 DOM 的样式补丁
+  growth-active.js     成长计划 / 连续登录 / 奖励领取接口
+  automation*.js       自动化任务的发现、运行时、导入导出
+  session-*.js         会话同步、复制、分叉、置顶
+  win-launcher.js      启动器；watchdog.js 守护 daemon 进程
+  install-win.ps1 / Install-WorkDaddy.cmd / Stop-WorkDaddy.cmd / Uninstall-WorkDaddy.cmd
+  install.sh / install-linux.sh / relaunch-with-cdp*.sh / build-*           macOS 与 Linux 路径
+AGENTS.md              开发约定（改动前必读）
 ```
 
-需要开机启动后台服务时，按对应 profile 启用 systemd 用户服务，例如：
+运行时是纯 Node.js + 浏览器 JavaScript，没有 `package.json` 构建管线；`scripts/` 为唯一源码。
 
-```bash
-WBSWITCH_PROFILE=codebuddy-cn bash /opt/codedaddy-cn/scripts/systemd-install-linux.sh
+---
+
+## 运行
+
+### 发布包
+
+优先使用本仓库 [Releases](../../releases) 中与客户端匹配的安装包（`WorkDaddy-Setup-x.y.z.exe` 等）。若本仓库尚未发布对应版本，请按下节从源码安装。
+
+### 从源码安装（Windows）
+
+```bat
+:: 解压或克隆到有写权限的目录，然后双击顶层入口
+Install-WorkDaddy.cmd
 ```
 
-用 `sudo apt remove <包名>` 卸载。卸载不会删除账号备份和运行数据；需要清理时，先确认 `~/.config/WorkDaddy` 中对应 profile 的数据。Linux 暂不支持面板内自动更新，请安装新版 DEB 升级。
+它会复制到 `%LOCALAPPDATA%\Programs\WorkDaddy`、创建桌面快捷方式、启动守护进程并以调试模式拉起 WorkBuddy。停止与卸载使用同目录的 `Stop-WorkDaddy.cmd`、`Uninstall-WorkDaddy.cmd`。
 
-#### 从源码安装 Linux 版本
+也可以直接运行脚本入口：
 
-在 Linux 主机上执行：
+```bat
+scripts\install-win.cmd
+scripts\launcher.cmd
+```
+
+Node 运行时优先复用 WorkBuddy 自带的 `~\.workbuddy\binaries\node`，无需自行安装 Node.js。
+
+### 从源码安装（macOS / Linux）
 
 ```bash
-git clone https://github.com/babygoton/WorkDaddy.git
-cd WorkDaddy
+bash scripts/install.sh              # 创建备份目录并启动守护进程
+bash scripts/relaunch-with-cdp.sh    # 以调试模式重启 WorkBuddy（端口 9222）
+```
+
+```bash
 bash scripts/install-linux.sh
-bash scripts/relaunch-with-cdp-linux.sh
-```
-
-国际版 WorkBuddy AI 使用隔离环境时执行：
-
-```bash
 WBSWITCH_PROFILE=workbuddy-ai bash scripts/workbuddy-ai-linux.sh install
-bash scripts/workbuddy-ai-linux.sh relaunch
 ```
 
-需要指定 WorkBuddy 可执行文件时，追加 `WBSWITCH_WORKBUDDY_BIN=/path/to/workbuddy`；安装脚本会创建备份目录、记录客户端路径并启动本地守护进程。
-
-### 从源码运行（开发者）
+四个客户端共用同一套 daemon，靠 profile 绑定目标，不靠“第一个 CDP 端口”猜测：
 
 ```bash
-git clone https://github.com/babygoton/WorkDaddy.git
-cd WorkDaddy
-bash scripts/install.sh        # 创建备份目录 + 启动守护进程
-bash scripts/relaunch-with-cdp.sh   # 把 WorkBuddy 切换到调试模式（端口 9222）
-```
-
-四款客户端使用同一套 daemon，通过 profile 绑定客户端，不靠“第一个 CDP 端口”猜测目标：
-
-```bash
-WBSWITCH_PROFILE=workbuddy-cn bash scripts/relaunch-with-cdp.sh
-WBSWITCH_PROFILE=workbuddy-ai bash scripts/relaunch-with-cdp.sh
-WBSWITCH_PROFILE=codebuddy-cn bash scripts/relaunch-with-cdp.sh
+WBSWITCH_PROFILE=workbuddy-cn   bash scripts/relaunch-with-cdp.sh
+WBSWITCH_PROFILE=workbuddy-ai   bash scripts/relaunch-with-cdp.sh
+WBSWITCH_PROFILE=codebuddy-cn   bash scripts/relaunch-with-cdp.sh
 WBSWITCH_PROFILE=codebuddy-intl bash scripts/relaunch-with-cdp.sh
 ```
 
-macOS 发布四款 DMG；Linux 为四款客户端分别提供 `amd64`、`arm64` DEB；Windows 构建脚本为四款客户端生成 Setup.exe 和 Portable ZIP。具体可下载的平台与版本以 [Releases](../../releases) 中的资产为准。
+自定义客户端路径（企业专享版 / VPC 客户端）：
 
 ```bash
-WORKDADDY_BUILD_VERSION=1.2.9 bash scripts/build-mac-dmg.sh
-WORKDADDY_BUILD_VERSION=1.2.9 WORKDADDY_BUILD_ARCH=amd64 bash scripts/build-linux-deb.sh
-WORKDADDY_BUILD_VERSION=1.2.9 WORKDADDY_BUILD_ARCH=arm64 bash scripts/build-linux-deb.sh
+node scripts/workbuddy-target.js --configure --platform win32 \
+  --profile workbuddy-cn \
+  --binary "D:\Program Files\WorkBuddy\WorkBuddy.exe" \
+  --data-dir "%APPDATA%\WorkDaddy"
 ```
-
-macOS 可用 `WORKDADDY_BUILD_PROFILE` 指定上表中的单个 profile。Windows Portable ZIP 可直接使用；`*-win64.zip` 仅为安装器构建的临时输入，不作为发布包。
-
-`install.sh` 做了：
-
-- 创建 `~/Library/Application Support/WorkDaddy` 备份目录
-- 首次启动自动兼容迁移旧版 `~/Library/Application Support/HelloBuddy/accounts` 账号备份（旧目录保留不删除）
-- 首次备份当前 WorkBuddy 账号
-- 清理旧 launchd 注册并手动启动守护进程（不再登录自启）
-- 立即启动后台守护进程
-- 打开管理界面 `http://127.0.0.1:47832`
-
-> 守护进程会在安装结束时手动启动；需要使用时手动启动对应的 WorkDaddy 端即可。
 
 ---
 
-## 原理
-
-**CDP 注入 · 不改官方安装包**
+## 工作原理
 
 ```
 ┌─────────────┐  --remote-debugging-port=9222  ┌──────────────┐
 │  WorkBuddy  │ <───────────────────────────> │  WorkDaddy   │
 │  (Electron) │       Chrome DevTools          │   daemon.js  │
-│             │        Protocol (CDP)          │              │
 │  渲染进程    │  ←── Runtime.evaluate ────     │  HTTP :47832 │
-│  右下角     │      注入 inject.js            │  本地 API    │
+│  右下角面板  │       注入 inject.js           │   本地 API    │
 └─────────────┘                                └──────────────┘
 ```
 
-以下示意图以 WorkBuddy 国内版为例；四个 profile 的默认本地 API 端口依次为 `47832`、`47833`、`47834`、`47835`，渲染器 CDP 端口依次为 `9222`、`9223`、`9224`、`9225`。CodeBuddy 另用本机主进程调试端口 `9244` / `9245` 访问原生登录态与会话存储。
-
-1. **不修改 WorkBuddy 二进制**：用 `launcher` 启动 WorkBuddy 时多带一个 `--remote-debugging-port=9222` 参数，**二进制与签名原封不动**。
-2. **守护进程通过 CDP 连接 WorkBuddy**：监听登录/认证网络事件 + 文件监听兜底，每次登录/刷新令牌都把当前登录信息按 `account.uid` 备份到稳定目录。
-3. **注入界面组件**：`Runtime.evaluate` 把 `inject.js` 推到渲染进程执行，在右下角渲染机器人按钮和多标签页面板（账号 / 主题 / 会话 / 模型 / 增强 / 自动化 / 电脑 / 关于 / 设置），按客户端能力显示，CodeBuddy 隐藏「增强」。
-4. **本地 HTTP API**：daemon 在 `127.0.0.1:47832` 起服务，组件通过 fetch 调用（账号切换、主题应用、成长进度查询、决策弹窗开关、休眠控制等）。
-5. **数据边界清晰**：账号备份和本地配置保存在本机；按功能访问 WorkBuddy 官方 API 或 CodeBuddy 官方 API（登录、积分）和 GitHub Releases（更新检查），显式执行模型连通测试时会向你配置的模型服务发送请求及对应 API Key；脱敏错误诊断默认开启，可在「关于」页关闭。
-
-> 为什么用 CDP 而不是官方插件机制：直接面向运行中的应用实例，事件级感知登录变化，
-> 主动注入界面与样式补丁，**官方升级 WorkBuddy 后只要界面没大改就照常工作**。
+1. 启动器只给客户端多带一个 `--remote-debugging-port`，二进制与签名原封不动。
+2. daemon 通过 CDP 监听登录 / 认证网络事件，并用文件监听兜底，每次登录或刷新 token 都按 `account.uid` 备份到稳定目录。
+3. `Runtime.evaluate` 把 `inject.js` 注入渲染进程，在右下角渲染机器人按钮与多标签面板。
+4. 面板通过 `fetch` 调用 `127.0.0.1:47832` 的本地 API 完成切换账号、应用主题、查询成长进度等操作。
+5. 账号备份与配置只留在本机；登录、积分等按需访问官方 API，更新检查访问 GitHub Releases，模型连通测试会向你配置的地址发送请求与 API Key。
 
 ---
 
-## 使用
+## 兼容性与已知边界
 
-### 面板
+- **WorkBuddy 5.12.x**：版本化布局，取钥依赖 `versions\<ver>\*-app.exe`；客户端升级新增版本目录后自动取最高版本，无需再改代码。
+- **WorkBuddy 5.11 及更早**：顶层 `WorkBuddy.exe` 本身就是 Electron 主程序（≥20 MB），仍可直接取钥，逻辑向后兼容。
+- **自选安装路径**：以 `workbuddy-target.json` 中配置的二进制父目录为主要扫描根；`C:\Program Files`、`%LOCALAPPDATA%` 仅兜底。
+- 同一 profile 不能同时运行安装版与便携版，也不能同时运行两份便携版。
+- 定时与事件触发的自动化任务需要 daemon 常驻；涉及页面交互的步骤还需要对应客户端在线。
+- 面板内的自动更新在 Windows / macOS 可用，Linux 请安装新版 DEB。
 
-WorkBuddy / CodeBuddy Electron 窗口右下角的机器人按钮 → 弹出面板 → 选你要的操作：
+---
 
-| Tab     | 能做什么                                                                            |
-| ------- | ------------------------------------------------------------------------------- |
-| **账号**  | 查看账号数、积分、模型频率限制与预计解封时间、当日签到状态、连续活跃天数、成长任务进度及 Buddy 旅行状态；切换、删除或登录新账号，并加密导入导出账号备份 |
-| **主题**  | WorkBuddy：接管主题并选择六种外观（含跟随系统），管理壁纸、头像和背景；CodeBuddy：黑白悬浮机器人设置                     |
-| **会话**  | 按账号和时间筛选会话，批量复制或删除，并设置会话 / 工作空间在切换账号时自动复制                                       |
-| **模型**  | 管理当前模型和备选模型，支持备份、复制、编辑、启用、连通测试及批量删除                                             |
-| **增强**  | 配置权限免打扰、异常中断自动续接、会话分支、暂存提示词和快捷短语                                                |
-| **自动化** | 从 GitHub / Gitee 发现并导入任务、让 WorkBuddy 创建任务，管理触发方式与运行日志，以及 JSON / ZIP 导出          |
-| **电脑**  | 允许或持续禁止休眠，也可在所有 AI 任务结束后自动恢复休眠                                                  |
-| **关于**  | 查看版本和项目说明、检查并安装更新、控制脱敏错误诊断                                                      |
-| **设置**  | 选择中文或英语；首次打开按系统语言匹配，未匹配时使用英语                                                    |
+## 数据位置
 
-**输入框插件（仅 WorkBuddy / WorkBuddy AI）**：在「增强」页分别开启「暂存提示词」和「快捷短语」后，输入框操作栏会显示对应按钮。
-暂存提示词可把当前草稿（文字、图片、文件、引用等**完整原样**）加入 WorkBuddy 自带的待发送队列，并暂停自动发送；
-入队后输入框自动清空，内容按会话独立保存，可随时发送、编辑或删除。快捷短语可在增强页新增、编辑和批量管理，并从输入框操作栏一键发送，发送后不会自动删除。
+| 平台 | 数据目录 |
+| --- | --- |
+| Windows | `%APPDATA%\WorkDaddy`（账号备份在 `accounts\`，日志 `daemon.log`） |
+| macOS | `~/Library/Application Support/WorkDaddy` |
+| Linux | `~/.config/WorkDaddy` |
 
-### 自动化
+账号备份内含可恢复登录态的 token，请按密码级别保管；导出的账号文件使用 AES-256-GCM 加密，密码不写入文件。
 
-把重复操作保存成任务，例如查询账号积分、按条件显示提醒，或在指定会话发送消息并等待回复。
-
-1. 打开「自动化」页，通过「发现任务」浏览公开仓库中的任务，或使用「让 WorkBuddy 帮我创建」描述需求。WorkBuddy 会在新会话中生成任务，完成后自动加入列表；「查看接口说明」提供当前支持的操作说明。
-2. 设置触发方式：手动运行，或在客户端加载、打开面板、页面就绪、账号切换等事件发生时执行；也支持按间隔、每日、每周、每月或指定时间调度。
-3. 在列表中启用、停用、编辑或复制任务。手动任务可立即运行，事件和定时任务按配置触发；执行过程中可停止，并通过「运行日志」查看结果和失败步骤。
-
-**任务导入导出**：通过「发现任务」从 GitHub / Gitee 公开仓库导入，导入后保持停用，不覆盖相同 ID 的已有任务；不兼容任务会提示原因。通过批量操作选择任务导出，单个保存为 JSON，多个保存为 ZIP。
-
-#### 提交公开任务
-
-「发现任务」收录 GitHub 和 Gitee 公开仓库中的任务，参考示例仓库 [`babygoton/workdaddy-official-plugin`](https://github.com/babygoton/workdaddy-official-plugin)：
-
-1. 克隆示例仓库，删掉 `tasks/` 目录里不需要的示例任务；
-2. 把自己的自动化任务 JSON 放进 `tasks/` 目录（单个文件不超过 1 MiB，每个仓库最多收录 200 个）；
-3. 提交改动并推送到 GitHub 或 Gitee；
-4. 在仓库描述（简介）里加入关键词 `WorkDaddyAutomationRepository`。
-
-符合约定的仓库会在下一次刷新后出现在「发现任务」列表中（搜索结果有 10 分钟缓存）。导入只读取文件并做兼容性检查，不会执行任务；导入后保持停用，相同 ID 的已有任务不会被覆盖。
-
-任务定义保存在本机，由 WorkDaddy 本地服务执行；定时和事件触发需要服务保持运行，涉及页面交互的步骤还需要对应 WorkBuddy 客户端可用。任务导出不包含账号备份或运行日志；自动化页不提供本地 JSON / ZIP 文件导入。
-
-### 账号迁移到其他电脑
-
-在账号页右上角使用「导出」和「导入」按钮即可迁移全部账号：
-
-1. 在旧电脑打开 WorkDaddy 账号页，点击「导出」，保存生成的 `WorkDaddy-账号导出-YYYY-MM-DD.json` 文件。
-2. 用安全方式把导出文件传到新电脑，并在新电脑安装、启动 WorkDaddy。
-3. 打开账号页点击「导入」，选择导出文件；导入完成后即可在账号列表中切换恢复的账号。
-
-新版导出会使用你输入的密码、每次导出随机 salt 和 AES-256-GCM 加密；密码不会写入导出文件。文件中仍包含可恢复登录状态的 token，请像保护密码一样安全保存和传输，迁移完成后及时删除不再需要的副本。旧版 v1 导出仍可兼容导入。
+---
 
 ## 安全与隐私
 
-- **本地数据优先**：账号备份、主题和本地配置不会在后台上传；登录、积分等功能会访问 WorkBuddy 官方 API 或 CodeBuddy 官方 API，自动更新会访问 GitHub Releases；显式执行模型连通测试时，会向你配置的第三方模型地址发送请求及对应 API Key。
-- **发送错误诊断默认开启**：关于页的「发送错误诊断」开关同时控制 Sentry 远程错误诊断和本地脱敏渲染器日志，帮助定位版本和兼容性问题；处理内容经过脱敏、截断，远程上报不包含账号、会话内容、Token 或 API Key。随时可以在关于页关闭；`WORKDADDY_TELEMETRY=0`/`1` 可作为启动时的明确关闭/开启覆盖。
-
-独立的 `SECURITY.md` 可补充完整威胁模型；未提供时，本节即为安全与隐私说明。
+- 账号备份、主题与本地配置不上传；登录、积分、成长查询会访问 WorkBuddy / CodeBuddy 官方 API。
+- 脱敏错误诊断默认开启，可在「关于」页关闭；`WORKDADDY_TELEMETRY=0/1` 可作为启动时的强制覆盖。上报内容经过脱敏与截断，不含账号、会话内容、token 或 API Key。
+- 本项目不写入 `app.asar`，不替换客户端签名，不修改官方安装包。
 
 ---
 
 ## 许可与声明
 
-本项目采用 **[GNU Affero General Public License v3.0](LICENSE)** 开源（`SPDX-License-Identifier: AGPL-3.0-or-later`）。
+本项目采用 [GNU Affero General Public License v3.0](LICENSE)（`AGPL-3.0-or-later`）。
 
-- 本项目面向本机运行的 WorkBuddy / CodeBuddy 桌面端做界面与体验增强，**与两者官方无隶属关系**。
-- WorkBuddy、CodeBuddy 及其商标、官方资源归其权利人所有；本项目未获得其官方授权或认可。
+- 本项目与 WorkBuddy / CodeBuddy 官方无隶属关系，未获其授权或认可；相关商标与资源归各权利人所有。
 - 第三方主题、壁纸、背景图等素材仅作演示，商用前请自行确认权利。
+- 原仓库已删除，本仓库不对上游历史行为、第三方分发版本承担责任。
 
 ---
 
-## 贡献者
+## 致谢
 
-感谢为本项目投入时间心力的贡献者们。
-
-<p align="center">
-  <a href="https://github.com/babygoton/WorkDaddy/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=babygoton/WorkDaddy" alt="WorkDaddy 代码贡献者头像">
-  </a>
-</p>
-
----
-
-<a href="https://www.star-history.com/?repos=babygoton%2Fworkdaddy&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=babygoton/workdaddy&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=babygoton/workdaddy&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=babygoton/workdaddy&type=date&legend=top-left" />
- </picture>
-</a>
-
----
-
-## 社区支持
-
-[Linux.do](https://linux.do/)
+感谢上游作者与所有贡献者在仓库删除前付出的工作；本仓库在此基础上仅做兼容性维护。
