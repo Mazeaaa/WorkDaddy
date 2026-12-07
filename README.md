@@ -12,7 +12,7 @@ WorkDaddy 是 WorkBuddy / CodeBuddy 桌面端的本地增强层：通过 Chrome 
 >
 > 上游仓库 `https://github.com/babygoton/WorkDaddy` 已删除，访问返回 `404`，其 Releases、Issue、Wiki 一并不可用。
 >
-> 本仓库 `https://github.com/Mazeaaa/WorkDaddy` 是当前**唯一可访问的副本**，保留了删除前的提交历史，后续修复与发布均以本仓库为准。请勿再引用原仓库的链接、下载地址或贡献者图表。
+> 本仓库 `https://github.com/Mazeaaa/WorkDaddy` 是上游删库后保留下来、并继续在此维护的副本之一。社区里还有其他人 fork 的副本，但那些副本不由本仓库维护，也不保证包含下文的兼容性修复；请以本仓库的提交与 Releases 为准。
 
 ---
 
