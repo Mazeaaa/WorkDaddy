@@ -130,37 +130,77 @@ function wdCompatConfiguredExe() {
   }
 }
 
+// 5.12+ 的顶层 WorkBuddy.exe 只是 .NET 启动器（stub，约 0.5MB）：它会打印
+// 「activation-log launch version=...」并拉起真正的 Electron 进程后 exit 0，
+// 因此不能用 ELECTRON_RUN_AS_NODE 方式复用取钥；真正的 Electron 主程序在
+// <安装目录>\versions\<版本>\WorkBuddy-app.exe（约 200MB）。启动器还带副作用
+// （会真的把 App 拉起来），所以按体积过滤，绝不拿 stub 取钥。
+const WD_COMPAT_MIN_NODE_HOST_BYTES = 20 * 1024 * 1024;
+const WD_COMPAT_APP_EXE_PATTERN = /^(?:WorkBuddy|WorkBuddyAI|CodeBuddy)-app\.exe$/i;
+
 function wdCompatWindowsExeCandidates(options = {}) {
   const pathApi = path.win32;
   const localAppData = String(options.localAppData || process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'));
   const profileId = String(options.profileId || process.env.WBSWITCH_PROFILE || 'workbuddy-cn').trim().toLowerCase();
   const configured = String(options.configured || '').trim();
   const programFiles = options.programFiles || process.env.ProgramW6432 || process.env.ProgramFiles || 'C:\\Program Files';
-  const installRoot = pathApi.join(programFiles, 'WorkBuddy');
-  const versioned = pathApi.join(installRoot, 'versions');
+  const fileSystem = options.fs || fs;
+  const norm = (v) => pathApi.normalize(String(v || '')).toLowerCase();
+  const isFile = (file) => { try { return fileSystem.lstatSync(file).isFile(); } catch (_) { return false; } };
+  const isNodeHost = (file) => {
+    try { return fileSystem.statSync(file).size >= WD_COMPAT_MIN_NODE_HOST_BYTES; } catch (_) { return false; }
+  };
+
+  // 安装目录允许用户自选（实测有 D:\Program Files\WorkBuddy），因此以已配置
+  // 主程序的父目录为主，Program Files / LOCALAPPDATA 仅作兜底探测。
+  const roots = [];
+  const pushRoot = (dir) => {
+    const value = String(dir || '').trim();
+    if (!value) return;
+    if (!roots.some((seen) => norm(seen) === norm(value))) roots.push(value);
+  };
+  if (configured) pushRoot(pathApi.dirname(configured));
+  pushRoot(pathApi.join(programFiles, 'WorkBuddy'));
+  pushRoot(pathApi.join(localAppData, 'Programs', 'WorkBuddy'));
+  pushRoot(pathApi.join(localAppData, 'Programs', 'WorkBuddyAI'));
+  pushRoot(pathApi.join(localAppData, 'WorkBuddy'));
+
   // CodeBuddy cannot expose WorkBuddy's storage binding. Keep both official
   // WorkBuddy binaries available as key providers when importing their
   // encrypted account backups into a CodeBuddy profile.
-  const candidates = [];
-  const fileSystem = options.fs || fs;
-  let versions = [];
-  try { versions = fileSystem.readdirSync(versioned, { withFileTypes: true }); } catch (_) {}
-  versions = versions.filter(entry => entry.isDirectory() && /^\d+(?:\.\d+)+$/.test(entry.name));
-  versions.sort((a, b) => b.name.localeCompare(a.name, 'en', { numeric: true }));
-  for (const version of versions) {
-    const exe = pathApi.join(versioned, version.name, 'WorkBuddy-app.exe');
-    try { if (fileSystem.lstatSync(exe).isFile()) candidates.push(exe); } catch (_) {}
+  const versioned = [];
+  for (const root of roots) {
+    const dir = pathApi.join(root, 'versions');
+    let versions = [];
+    try { versions = fileSystem.readdirSync(dir, { withFileTypes: true }); } catch (_) { continue; }
+    versions = versions.filter(entry => entry.isDirectory() && /^\d+(?:\.\d+)+$/.test(entry.name));
+    versions.sort((a, b) => b.name.localeCompare(a.name, 'en', { numeric: true }));
+    for (const version of versions) {
+      let files = [];
+      try { files = fileSystem.readdirSync(pathApi.join(dir, version.name), { withFileTypes: true }); } catch (_) { continue; }
+      for (const file of files) {
+        if (!file.isFile() || !WD_COMPAT_APP_EXE_PATTERN.test(file.name)) continue;
+        const exe = pathApi.join(dir, version.name, file.name);
+        if (isFile(exe)) versioned.push(exe);
+      }
+    }
   }
-  if (configured && (profileId === 'workbuddy-cn' || profileId === 'workbuddy-ai')) {
-    const topLevelLauncher = pathApi.join(installRoot, 'WorkBuddy.exe').toLowerCase();
-    // Versioned installs use a launcher that does not forward Node arguments.
-    if (!candidates.length || pathApi.normalize(configured).toLowerCase() !== topLevelLauncher) candidates.unshift(configured);
+
+  // 顶层 / 传统布局的可执行文件只有在本身就是 Electron 主程序时才可用；
+  // stub 启动器会被 isNodeHost 过滤掉，避免误拉起 App。
+  const topLevel = [];
+  const pushTop = (exe) => {
+    if (!exe || !isFile(exe) || !isNodeHost(exe)) return;
+    if (topLevel.some((seen) => norm(seen) === norm(exe))) return;
+    topLevel.push(exe);
+  };
+  if (configured && (profileId === 'workbuddy-cn' || profileId === 'workbuddy-ai')) pushTop(configured);
+  for (const root of roots) {
+    pushTop(pathApi.join(root, 'WorkBuddy.exe'));
+    pushTop(pathApi.join(root, 'WorkBuddyAI.exe'));
   }
-  candidates.push(
-    pathApi.join(localAppData, 'Programs', 'WorkBuddy', 'WorkBuddy.exe'),
-    pathApi.join(localAppData, 'Programs', 'WorkBuddyAI', 'WorkBuddyAI.exe'),
-  );
-  return [...new Set(candidates.filter(Boolean))];
+
+  return [...new Set([...versioned, ...topLevel].filter(Boolean))];
 }
 
 function wdCompatExeCandidates() {

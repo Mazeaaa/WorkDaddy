@@ -552,8 +552,9 @@ const primaryAccountStore = createPrimaryAccountStore(DATA_DIR, (uid) => fs.exis
 // #507: explicit cleanup of old Windows client temp files, only before a verified cold launch.
 // 1.2.81：在共享目标分支加入视频壁纸及失败重试、主题路径边界修复。
 // 1.2.85：成长计划连续登录奖励支持在面板内直接领取到对应账号。
-const DAEMON_VERSION = '1.3.14';
-const DAEMON_BUILD_ID = 'release-1.3.14-shared-model-ads';
+// 1.3.15：修复 WorkBuddy 5.12 版本化布局导致 wd-compat 取钥失败（连续登录读取失败）。
+const DAEMON_VERSION = '1.3.15';
+const DAEMON_BUILD_ID = 'release-1.3.15-versioned-app-key';
 const usageReporter = createUsageReporter({ profile: PROFILE.id, version: DAEMON_VERSION });
 const sponsorCache = createSponsorCache({ dataDir: sharedDataDir() });
 configureAutomationRuntime({version: DAEMON_VERSION, profileId: PROFILE.id, platform: process.platform});
